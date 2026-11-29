@@ -27,60 +27,51 @@ theorem OMA.disproof : ¬ (type_of% @OMA.S_oeis_a267157.main) := by
     simp only [map_neg, map_one]
     ring
   rw [el, er] at hgf
+  have hc := fun n => congrArg (coeff n) hgf
+  simp only [map_add, coeff_C_mul, coeff_mul_C, coeff_mul_X_pow', coeff_X_pow, coeff_mk] at hc
   -- read off the coefficients one at a time
   have v0 : a 0 = 1 := by
-    have h := congrArg (coeff 0) hgf
-    simp only [map_add, coeff_C_mul, coeff_mul_C, coeff_mul_X_pow', coeff_X_pow, coeff_mk] at h
+    have h := hc 0
     simp at h
     first | exact h
   have v1 : a 1 = 2 := by
-    have h := congrArg (coeff 1) hgf
-    simp only [map_add, coeff_C_mul, coeff_mul_C, coeff_mul_X_pow', coeff_X_pow, coeff_mk] at h
+    have h := hc 1
     simp [v0] at h
     first | exact h | omega
   have v2 : a 2 = 4 := by
-    have h := congrArg (coeff 2) hgf
-    simp only [map_add, coeff_C_mul, coeff_mul_C, coeff_mul_X_pow', coeff_X_pow, coeff_mk] at h
+    have h := hc 2
     simp [v0, v1] at h
     first | exact h | omega
   have v3 : a 3 = 9 := by
-    have h := congrArg (coeff 3) hgf
-    simp only [map_add, coeff_C_mul, coeff_mul_C, coeff_mul_X_pow', coeff_X_pow, coeff_mk] at h
+    have h := hc 3
     simp [v0, v1, v2] at h
     first | exact h | omega
   have v4 : a 4 = 19 := by
-    have h := congrArg (coeff 4) hgf
-    simp only [map_add, coeff_C_mul, coeff_mul_C, coeff_mul_X_pow', coeff_X_pow, coeff_mk] at h
+    have h := hc 4
     simp [v1, v2, v3] at h
     first | exact h | omega
   have v5 : a 5 = 39 := by
-    have h := congrArg (coeff 5) hgf
-    simp only [map_add, coeff_C_mul, coeff_mul_C, coeff_mul_X_pow', coeff_X_pow, coeff_mk] at h
+    have h := hc 5
     simp [v2, v3, v4] at h
     first | exact h | omega
   have v6 : a 6 = 79 := by
-    have h := congrArg (coeff 6) hgf
-    simp only [map_add, coeff_C_mul, coeff_mul_C, coeff_mul_X_pow', coeff_X_pow, coeff_mk] at h
+    have h := hc 6
     simp [v3, v4, v5] at h
     first | exact h | omega
   have v7 : a 7 = 159 := by
-    have h := congrArg (coeff 7) hgf
-    simp only [map_add, coeff_C_mul, coeff_mul_C, coeff_mul_X_pow', coeff_X_pow, coeff_mk] at h
+    have h := hc 7
     simp [v4, v5, v6] at h
     first | exact h | omega
   have v8 : a 8 = 319 := by
-    have h := congrArg (coeff 8) hgf
-    simp only [map_add, coeff_C_mul, coeff_mul_C, coeff_mul_X_pow', coeff_X_pow, coeff_mk] at h
+    have h := hc 8
     simp [v5, v6, v7] at h
     first | exact h | omega
   have v9 : a 9 = 639 := by
-    have h := congrArg (coeff 9) hgf
-    simp only [map_add, coeff_C_mul, coeff_mul_C, coeff_mul_X_pow', coeff_X_pow, coeff_mk] at h
+    have h := hc 9
     simp [v6, v7, v8] at h
     first | exact h | omega
   have v10 : a 10 = 1278 := by
-    have h := congrArg (coeff 10) hgf
-    simp only [map_add, coeff_C_mul, coeff_mul_C, coeff_mul_X_pow', coeff_X_pow, coeff_mk] at h
+    have h := hc 10
     simp [v7, v8, v9] at h
     first | exact h | omega
   -- the claimed recurrence at `n = 10` contradicts these values
